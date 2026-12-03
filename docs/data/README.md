@@ -14,7 +14,12 @@ column `Close`). Only the returns are stored, rounded to eight decimals.
 The last closes were 7201.09 (`^GSPC`) and 97.62 (`KO`); the notebooks that
 simulate prices start from those values.
 
-The files are here so that the notebooks run without a network connection
+The folder `evidence/` holds the small tables behind the two figures of the
+Evidence pages (`fit_shapes.csv`, `simulation_far_quantile.csv`). They are
+results of the package author's analysis, not return data; the scripts in
+`docs/evidence/figures/` draw the figures from them.
+
+The two return files are here so that the notebooks run without a network connection
 and always on the same sample. They are illustrations for the documentation,
 not a maintained data set. The S&P 500 is a product of S&P Dow Jones Indices
 LLC; for any other use, obtain the data from the provider.

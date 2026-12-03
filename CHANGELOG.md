@@ -5,6 +5,39 @@ All notable changes to `phat-tails` are recorded here. The format follows
 behaviour is listed, because numbers printed in the old README and notebooks
 change.
 
+## [Unreleased]
+
+No change in behaviour. Documentation only.
+
+### Documentation
+- New page "Guide": which form of the fit to use on returns, how to read the
+  result (fitted shapes, estimates on a bound, standard errors) and what the
+  model should not be used for.
+- New section "Evidence", four pages reporting work by the package author
+  with 1.1.0:
+  - a fit comparison on 18 daily return series (the S&P 500 and 17 large US
+    stocks) against the normal, Student-t, asymmetric Student-t and
+    body-plus-Pareto models;
+  - a simulation study of the likelihood fit, on samples from the family and
+    from other families;
+  - a rolling backtest of value at risk and expected shortfall.
+
+  The negative results are stated with the rest: the implied junction does not
+  fit returns, the free junction fits about as well as Student-t and slightly
+  worse than the asymmetric Student-t in sample, it fails in the gain tail of
+  the backtest, and the two-stage (Hill first) fit overstates far quantiles.
+- README reworked around the free junction, with the main results and links to
+  the guide and the evidence pages.
+- Notebook text brought in line with the evidence. No notebook was re-run.
+- Docstrings of `Phat.fit`, `fit_phat`, `PhatFitResult` and
+  `two_tailed_hill_double_bootstrap`: notes on reading a fit (a fitted shape is
+  not a tail-index estimate, a shape of zero is not evidence of a thin tail,
+  standard errors near zero and on a bound, the bias of the two-stage fit).
+  `Phat.fit` no longer says that every variant reports standard errors: an
+  estimate on a bound has none.
+- `CONTRIBUTING.md`: how to report a problem, how to run the checks, and a
+  support statement.
+
 ## [1.1.0] - 2026-11-27
 
 Nothing changes for existing code: every default

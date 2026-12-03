@@ -1079,7 +1079,8 @@ class Phat:
         two-stage estimator: tail shapes from
         :func:`~phat.bootstrap.two_tailed_hill_double_bootstrap`, the rest by
         likelihood); otherwise they are estimated. ``weights`` fixes the mixture
-        weights (default ``(0.5, 0.5)``). Every variant reports standard errors.
+        weights (default ``(0.5, 0.5)``). Standard errors are reported for every
+        estimate that is not on a bound of the search.
 
         Parameters
         ----------
@@ -1096,6 +1097,19 @@ class Phat:
                     ``statsmodels`` results object of :class:`phat.fit.PhatFit`
                     and needs the ``fit`` extra.
         **kwargs:   forwarded to :func:`phat.fit.fit_phat` or to ``PhatFit.fit``
+
+        Notes
+        -----
+        The default, the implied junction, does not fit daily returns. For
+        returns use ``junction='free'``, with ``per_side=True`` for a junction
+        distance on each side, and leave the tail shapes to be estimated: the
+        two-stage estimator overstates far quantiles. See :doc:`/guide`.
+
+        A fitted tail shape is not a tail-index estimate unless the data come
+        from this family, and a fitted shape of zero is not evidence of a thin
+        tail. An estimate on a bound gets no standard error, and the standard
+        errors are too wide when a shape is near zero. The notes of
+        :func:`phat.fit.fit_phat` say more.
         """
         if backend == 'scipy':
             from phat.fit import fit_phat

@@ -1,0 +1,24 @@
+truth,truth_group,fit,median_error_pct,replications
+"Student-t, 3 degrees of freedom",Samples from another family,Phat free per side,-25,300
+"Student-t, 3 degrees of freedom",Samples from another family,Student-t,0,300
+"Student-t, 3 degrees of freedom",Samples from another family,AST,0,300
+"Student-t, 3 degrees of freedom",Samples from another family,Two-stage,51,150
+"Student-t, 6 degrees of freedom",Samples from another family,Phat free per side,-7,300
+"Student-t, 6 degrees of freedom",Samples from another family,Student-t,0,300
+"Student-t, 6 degrees of freedom",Samples from another family,AST,-1,300
+"Student-t, 6 degrees of freedom",Samples from another family,Two-stage,42,150
+"AST (indices 0.189, 0.140)",Samples from another family,Phat free per side,-7,300
+"AST (indices 0.189, 0.140)",Samples from another family,Student-t,-8,300
+"AST (indices 0.189, 0.140)",Samples from another family,AST,0,300
+"AST (indices 0.189, 0.140)",Samples from another family,Two-stage,41,150
+"Normal body, Pareto tails (shape 0.2)",Samples from another family,Phat free per side,8,300
+"Normal body, Pareto tails (shape 0.2)",Samples from another family,Student-t,-26,300
+"Normal body, Pareto tails (shape 0.2)",Samples from another family,AST,-25,300
+"Normal body, Pareto tails (shape 0.2)",Samples from another family,Two-stage,22,150
+"Phat free, shapes 0.08 and 0",Samples from Phat free,Phat free per side,0,300
+"Phat free, shapes 0.08 and 0",Samples from Phat free,Student-t,-6,300
+"Phat free, shapes 0.08 and 0",Samples from Phat free,AST,-4,300
+"Phat free, shapes 0.2 and 0.2",Samples from Phat free,Phat free per side,0,300
+"Phat free, shapes 0.2 and 0.2",Samples from Phat free,Student-t,9,300
+"Phat free, shapes 0.2 and 0.2",Samples from Phat free,AST,-13,300
+"Phat free, shapes 0.2 and 0.2",Samples from Phat free,Two-stage,56,150
