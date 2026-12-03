@@ -279,6 +279,15 @@ def two_tailed_hill_double_bootstrap(
     Returns
     -------
     ``(xi_left, xi_right)`` as floats, or as arrays of length ``n_runs``
+
+    Notes
+    -----
+    The Hill estimator measures the tail index of the far tail. A shape fitted
+    by :meth:`phat.dists.Phat.fit` describes everything beyond the junction, so
+    the two need not agree. On samples drawn from Phat itself these values are
+    higher than the shapes of the model. Passing them to
+    :meth:`phat.dists.Phat.fit` as fixed shapes (the two-stage estimator) puts the far quantiles of the
+    fitted distribution too far out; see :doc:`/evidence/simulation`.
     """
     values = np.asarray(values, dtype=float)
     pbar_kwargs = {} if pbar_kwargs is None else pbar_kwargs

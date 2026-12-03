@@ -11,6 +11,7 @@ Pareto Hybrids with Asymmetric Tails
    
    notebooks/intro
    notebooks/demo
+   guide
 
 .. toctree::
    :caption: Define
@@ -34,6 +35,12 @@ Pareto Hybrids with Asymmetric Tails
 
    notebooks/garch
    notebooks/phatgarch
+
+.. toctree::
+   :caption: Evidence
+   :maxdepth: 3
+
+   evidence/index
 
 .. toctree::
    :caption: Misc

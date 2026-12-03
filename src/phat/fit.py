@@ -63,7 +63,9 @@ class PhatFitResult:
     message:    the optimiser's message
     at_bound:   names of the estimates that sit on a bound of the search, typically a
                 tail shape at ``xi = 0``. The usual standard errors and Wald intervals
-                do not apply to them, so none are reported.
+                do not apply to them, so none are reported. A shape on the zero
+                bound is not evidence of a thin tail; see the notes of
+                :func:`fit_phat`.
     """
 
     params: np.ndarray
@@ -195,7 +197,8 @@ def fit_phat(
     values:     observations
     xi_left, xi_right: tail shapes to hold fixed. Give both for the two-stage estimator
                 (shapes from the Hill double bootstrap, then the rest by likelihood);
-                give neither to estimate them.
+                give neither to estimate them. The two-stage estimator is kept for
+                comparison and is not the better one; see the notes.
     weights:    mixture weights to hold fixed (default ``(0.5, 0.5)``)
     start:      starting values for the free parameters, in the order of
                 :attr:`PhatFitResult.names`; see :func:`_start_values`. With an
@@ -222,9 +225,35 @@ def fit_phat(
     referred to a chi-squared distribution (two degrees of freedom with
     ``per_side=True``; a single distance nests the implied junction only when
     the two tail shapes are equal). As a junction moves far out its tail holds few
-    observations and the tail shape on that side becomes poorly determined; an
-    estimate that ends on the upper bound of ``s`` says the data do not ask for
-    a Pareto tail on that side.
+    observations and the tail shape on that side becomes poorly determined. An
+    estimate of ``s`` on its upper bound leaves almost no observations to the
+    Pareto piece on that side; it is not evidence about how heavy that tail is.
+
+    **Reading the result.** The points below are set out, with the numbers
+    behind them, in :doc:`/guide` and :doc:`/evidence/simulation`.
+
+    * A fitted tail shape is not a tail-index estimate unless the data come
+      from this family. The shape is fitted from the junction outwards, to
+      every observation beyond it, and most of those are shoulder, not far
+      tail. On samples from Student-t and asymmetric Student-t distributions
+      the fitted shape is well below the tail index, and for a true index near
+      0.17 it is exactly zero in more than half of the samples. A fitted shape
+      of zero is therefore not evidence of a thin tail.
+    * An estimate on a bound of the search (in practice a shape at zero) gets
+      no standard error. It is named in :attr:`PhatFitResult.at_bound`, and the
+      standard errors of the other parameters are computed with it held there.
+      A true shape of zero is fitted as exactly zero in about half of all
+      samples at any sample size.
+    * The standard errors come from the observed information and assume
+      independent draws from the model. On simulated data they are sound for a
+      shape well away from zero and too wide for a shape near zero. Serial
+      dependence, as in raw returns, makes them too small.
+    * The two-stage estimator (``xi_left`` and ``xi_right`` from the Hill
+      double bootstrap) reads the shapes too high for this model and puts the
+      far quantiles too far out, both on the daily return series examined in
+      :doc:`/evidence/fit` and on samples drawn from the model itself.
+      Estimating the shapes by likelihood, as this function does when they are
+      not given, is the better fit.
 
     .. versionadded:: 1.1
        ``junction``, ``per_side``, ``s_left`` and ``s_right``.
